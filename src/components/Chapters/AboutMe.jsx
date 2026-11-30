@@ -10,49 +10,45 @@ const AboutMe = ({ isBackSide }) => {
         <div className="section">
           <h3 className="section-title">What Drives Me</h3>
           <p>
-            I believe in creating digital experiences that are not only
-            functional but also delightful. Every pixel matters, every
-            interaction counts.
+            I build reliable, production-ready web applications that solve real
+            business problems — from calculation-heavy financial planning tools
+            to AI-assisted workflows and automated test suites.
           </p>
           <p>
-            My journey in frontend development started with curiosity and has
-            evolved into a passion for crafting beautiful, performant web
-            applications.
+            With nearly 2 years of fintech experience, I focus on clean
+            architecture, root-cause debugging, and shipping features backed by
+            automated tests.
           </p>
         </div>
 
         <div className="section">
-          <h3 className="section-title ">How I work with clients</h3>
+          <h3 className="section-title ">How I Work</h3>
           <p>
-            I partner directly with product leaders and founders to move product
-            initiatives from idea to measurable impact. My goal is to deliver
-            frontend experiences that drive business outcomes — faster
-            checkouts, clearer onboarding, and dashboards that make decisions
-            easier.
+            I collaborate closely with Product Owners, stakeholders, and
+            engineers in Agile/Scrum teams to turn business requirements into
+            tested, maintainable software.
           </p>
           <ul className="tech-list">
-            <li>Fast discovery & prioritized roadmaps focused on ROI</li>
-            <li>High-quality UI implementation from Figma to production</li>
+            <li>End-to-end delivery: UI, REST APIs, database &amp; CI tests</li>
+            <li>Root-cause debugging across frontend and backend (240+ issues fixed)</li>
             <li>
-              Performance-first approach: faster pages, better conversions
+              Automated quality gates with Playwright E2E, Vitest, Jest &amp; GitLab CI
             </li>
           </ul>
         </div>
 
         <div className="section">
-          <h3 className="section-title">What I bring to e‑commerce & SaaS</h3>
+          <h3 className="section-title">Core Focus Areas</h3>
           <p>
-            Technical decisions are framed by business questions: Will this
-            improve conversion? Reduce churn? Lower maintenance costs? I choose
-            tools and patterns that scale with product needs and team
-            constraints.
+            I choose pragmatic tools that balance development speed, type safety,
+            and long-term maintainability:
           </p>
           <ul className="tech-list">
-            <li>Next.js — SEO & performance</li>
-            <li>React + TypeScript — reliable UI</li>
-            <li>Tailwind — rapid, consistent styling</li>
-            <li>Supabase / Postgres — pragmatic data layer</li>
-            <li>Stripe integration — payments & subscriptions</li>
+            <li>Vue 3 / Nuxt 4 &amp; React / Next.js with TypeScript</li>
+            <li>Node.js (Express, Hono), REST APIs &amp; RBAC</li>
+            <li>PostgreSQL / SQL, Directus CMS &amp; data migration</li>
+            <li>Playwright (700+ E2E tests), Vitest, Jest &amp; k6</li>
+            <li>AI / LLM integration via LiteLLM (Claude, OpenAI)</li>
           </ul>
         </div>
       </div>
@@ -73,8 +69,8 @@ const AboutMe = ({ isBackSide }) => {
           </div>
           <div className="profile-text">
             <h3>Hello, I'm</h3>
-            <h2 className="name-highlight">Tuấn Kiệt</h2>
-            <p className="tagline">Frontend Developer</p>
+            <h2 className="name-highlight">Nguyen Tuan Kiet</h2>
+            <p className="tagline">Fullstack Developer</p>
           </div>
         </div>
       </div>
@@ -82,19 +78,20 @@ const AboutMe = ({ isBackSide }) => {
       <div className="section">
         <h3 className="section-title">Introduction</h3>
         <p>
-          Frontend developer focused on e‑commerce and SaaS. I design and build
-          performant, conversion-focused interfaces and dashboards that help
-          product teams ship faster and move metrics.
+          Fullstack Developer based in Ho Chi Minh City with nearly 2 years of
+          production experience building fintech and wealth-management platforms
+          using Vue 3/Nuxt, TypeScript, Node.js, and PostgreSQL. Available
+          immediately.
         </p>
       </div>
       <div className="section">
-        <h6 className="section-title">Tools I use:</h6>
+        <h6 className="section-title">Key Highlights:</h6>
         <ul className="facts-list">
-          <li>Next.js — faster pages & SEO</li>
-          <li>TypeScript — fewer runtime bugs</li>
-          <li>Tailwind — consistent UI, faster delivery</li>
-          <li>Supabase / Postgres — predictable data</li>
-          <li>Stripe & Payment Flows</li>
+          <li>Vue 3 / Nuxt 4, TypeScript &amp; React / Next.js</li>
+          <li>Node.js (Express → Hono), REST APIs &amp; PostgreSQL</li>
+          <li>700+ Playwright E2E tests integrated in GitLab CI</li>
+          <li>LLM-powered data extraction &amp; report automation (LiteLLM)</li>
+          <li>B.Sc. Information Systems (IUH) · TOEIC 915</li>
         </ul>
       </div>
     </div>

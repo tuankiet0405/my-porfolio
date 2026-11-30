@@ -11,37 +11,50 @@ import React from "react";
 const featuredProjects = [
   {
     id: 1,
-    title: "Cabin Booking Platform",
-    role: "Frontend Developer",
+    title: "Wealth Platform — FIDT",
+    role: "Fullstack Developer (04/2025 – 10/2026)",
     problem:
-      "Manual booking flows and poor UX caused friction for users and admins.",
+      "Financial advisors spent 3–4 hours preparing client profiles, asset analyses, and planning reports manually.",
     solution:
-      "Built a modern booking experience with Google authentication, real‑time data, and a clean admin-friendly UI.",
+      "Built CMS-driven dynamic forms (10+ asset classes, 10-year cash-flow simulation), an AI chatbox extracting Excel/voice data via LiteLLM, and helped migrate the legacy Express backend to Hono with RBAC and Excel/PPTX exports.",
     impact:
-      "Improved booking flow clarity and created a scalable foundation for future pricing and availability features.",
-    stack: ["Next.js", "NextAuth (Google)", "Supabase", "PostgreSQL", "SCSS"],
-    link: "https://nextjs-app-xi-one.vercel.app/",
+      "Cut manual report preparation from hours to minutes and backed releases with 700+ Playwright E2E tests in GitLab CI.",
+    stack: ["Vue 3", "TypeScript", "Node.js", "Express → Hono", "PostgreSQL", "Directus", "Playwright", "LiteLLM"],
+    link: null,
   },
   {
     id: 2,
-    title: "SaaS Landing Page",
-    role: "Frontend Developer",
+    title: "The Wild Oasis — Cabin Booking App",
+    role: "Fullstack Developer (Personal Project)",
     problem:
-      "Early‑stage SaaS needed a high‑impact landing page to explain value quickly and convert visitors.",
+      "Needed a production-hardened booking platform with safe server-side pricing, concurrency protection, and role-based administration.",
     solution:
-      "Designed and implemented a responsive landing page with motion‑based storytelling and clear CTAs.",
+      "Built with Next.js 16, React 19, strict TypeScript, Auth.js v5 (bcrypt + OAuth), zod validation on every server action, server-recomputed pricing, PostgreSQL anti-double-booking constraints, login rate limiting, CSP/HSTS headers, and 72 Jest unit tests.",
     impact:
-      "Helped communicate product value within seconds and increased perceived product quality.",
-    stack: ["Next.js", "Framer Motion", "Tailwind CSS"],
-    link: "https://saas-app-eight-iota.vercel.app/",
+      "Deployed live on Vercel with full type safety, automated unit tests, and Docker support.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Auth.js", "Supabase", "zod", "Tailwind", "Jest"],
+    link: "https://nextjs-app-xi-one.vercel.app/",
   },
 ];
 
 const moreProjects = [
   {
     id: 3,
+    title: "Wealth For Me — Consumer Fintech (FIDT)",
+    role: "Fullstack Developer (07/2025 – 10/2026)",
+    problem:
+      "Retail users needed an accessible self-service financial health check and real-estate affordability advisor.",
+    solution:
+      "Built the Financial Health Check from kickoff (CMS-configured surveys, personalized scoring, protection-gap analysis, email delivery) and a real-estate advisor with economic-cycle charts synced to CRM and payment.",
+    impact:
+      "Launched publicly in Vietnam; owned post-release bug fixes, feature analysis, and stakeholder iterations.",
+    stack: ["Nuxt 4", "Vue 3", "TypeScript", "Directus", "PostgreSQL", "PrimeVue", "Tailwind", "Playwright"],
+    link: null,
+  },
+  {
+    id: 4,
     title: "Mood Tracking Web App",
-    role: "Frontend Developer",
+    role: "Frontend Developer (Personal Project)",
     problem:
       "Users needed a simple way to track emotional patterns without a complex setup.",
     solution:
@@ -50,19 +63,6 @@ const moreProjects = [
       "Lowered interaction friction and made daily mood logging intuitive and fast.",
     stack: ["React.js", "Tailwind CSS", "Figma"],
     link: "https://moodtrackingweb.netlify.app/",
-  },
-  {
-    id: 4,
-    title: "Luxury Brand Landing Page",
-    role: "Frontend Developer",
-    problem:
-      "Luxury brands require strong visual storytelling to convey quality and exclusivity.",
-    solution:
-      "Crafted a visually rich landing page using motion and refined typography to elevate brand perception.",
-    impact:
-      "Created a premium digital presence aligned with high‑end brand positioning.",
-    stack: ["Next.js", "Tailwind CSS", "Framer Motion"],
-    link: "https://ecommerce-landing-page-weld.vercel.app/",
   },
 ];
 
@@ -92,14 +92,16 @@ const ProjectCard = ({ project, index }) => (
       ))}
     </div>
 
-    <a
-      href={project.link}
-      className="project-link"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      View project →
-    </a>
+    {project.link && (
+      <a
+        href={project.link}
+        className="project-link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View live demo →
+      </a>
+    )}
   </article>
 );
 
@@ -140,11 +142,10 @@ const Projects = ({ isBackSide = false }) => {
       </div>
 
       <div className="section">
-        <h3 className="section-title">Client‑Focused Work</h3>
+        <h3 className="section-title">Production &amp; Personal Work</h3>
         <p className="section-intro">
-          These projects demonstrate how I approach frontend development for
-          e‑commerce and SaaS products — balancing performance, UX, and
-          long‑term maintainability.
+          Selected fintech production platforms from FIDT and fullstack personal
+          projects highlighting architecture, AI automation, and test coverage.
         </p>
 
         <div className="projects-grid">

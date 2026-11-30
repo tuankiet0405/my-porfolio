@@ -64,8 +64,8 @@ const Contact = ({ isBackSide }) => {
             </p>
             
             <div className="signature">
-              <p className="signature-text">— Tuấn Kiệt</p>
-              <p className="signature-title">Frontend Developer</p>
+              <p className="signature-text">— Nguyen Tuan Kiet</p>
+              <p className="signature-title">Fullstack Developer</p>
             </div>
             
             <div className="book-end-decoration">

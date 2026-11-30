@@ -12,28 +12,28 @@ import React from "react";
 const mainExperience = [
   {
     id: 1,
-    date: "2024 – Present",
-    title: "Full‑Stack Developer",
-    company: "Financial Services Company",
+    date: "02/2025 – 10/2026",
+    title: "Fullstack Developer",
+    company: "FIDT — Wealth Management & Financial Advisory (Ho Chi Minh City)",
     highlights: [
-      "Built and maintained internal financial web applications used by business teams",
-      "Developed frontend features with Vue.js and Nuxt.js, focusing on performance and usability",
-      "Implemented backend APIs with Node.js to support data‑driven workflows",
-      "Worked closely with product and QA teams to deliver stable, production‑ready features",
-      "Handled real‑world requirements: authentication, role‑based access, and data consistency",
+      "Built and maintained production features for an internal wealth-management platform used by hundreds of employees (Vue 3, Nuxt 4, TypeScript, Node.js, PostgreSQL)",
+      "Automated AI-assisted report generation via LiteLLM (Claude, OpenAI), cutting 3–4 hours of manual work to minutes",
+      "Wrote 700+ Playwright E2E tests integrated into GitLab CI; traced and fixed 240+ issues at the root cause",
+      "Helped migrate the legacy Express backend to Hono (v2) with RBAC, financial simulations, data migration, and Excel/PPTX exports",
+      "Built React + TypeScript frontends for two internal tools (a Data team file dashboard and a developer documentation portal)",
     ],
     impact:
-      "Gained hands‑on experience building and shipping production software in a regulated, reliability‑focused environment.",
+      "Delivered calculation-heavy fintech workflows, LLM automation, and CI test coverage across both internal and public-facing products.",
   },
 ];
 
 const education = [
   {
-    date: "2020 – 2024",
-    title: "Bachelor of Information Technology",
-    institution: "Ho Chi Minh City University of Industry",
+    date: "2020 – 2025",
+    title: "B.Sc. Information Systems",
+    institution: "Industrial University of Ho Chi Minh City (IUH)",
     description:
-      "Graduated with a focus on software engineering, web development, and practical project work.",
+      "Focused on information systems, databases, software engineering, and full-stack web development.",
   },
 ];
 
@@ -61,25 +61,18 @@ const Experience = ({ isBackSide = false }) => {
         </div>
 
         <div className="section">
-          <h3 className="section-title">How this benefits clients</h3>
+          <h3 className="section-title">Certifications &amp; Languages</h3>
           <ul className="achievements-list">
-            <li>
-              Experience working with real production constraints and business
-              rules
-            </li>
-            <li>Comfortable reading and extending existing codebases</li>
-            <li>
-              Used to collaborating in structured, team‑based environments
-            </li>
-            <li>Strong foundation for long‑term SaaS and internal tools</li>
+            <li>TOEIC 915 (IIG Vietnam, 2024)</li>
+            <li>Google Project Management Certificate (Coursera, 2023)</li>
+            <li>Available immediately for Fullstack, QA Automation, or BA roles in HCMC / Remote</li>
           </ul>
         </div>
 
         <div className="section">
           <p className="section-note">
-            While my professional experience is still growing, I prioritize
-            clean code, communication, and delivering features that solve real
-            business problems.
+            Experienced in working with real production constraints, complex
+            financial business rules, and automated CI quality gates.
           </p>
         </div>
       </div>
@@ -117,18 +110,12 @@ const Experience = ({ isBackSide = false }) => {
       </div>
 
       <div className="section">
-        <h3 className="section-title">What I bring as a freelancer</h3>
+        <h3 className="section-title">Core Strengths</h3>
         <ul className="achievements-list">
-          <li>Product‑oriented mindset, not just feature delivery</li>
-          <li>
-            Comfortable with modern frontend stacks (React, Next.js, Vue, Nuxt)
-          </li>
-          <li>
-            Full‑stack awareness for smoother frontend–backend collaboration
-          </li>
-          <li>
-            Strong motivation to grow with long‑term SaaS and product teams
-          </li>
+          <li>End-to-end delivery across Vue/Nuxt, React/Next.js, Node.js &amp; PostgreSQL</li>
+          <li>Strong test automation culture: Playwright E2E, Vitest, Jest &amp; k6 in CI</li>
+          <li>Hands-on LLM integration (LiteLLM) and AI-assisted development</li>
+          <li>Clear communication with Product Owners, QA, and stakeholders</li>
         </ul>
       </div>
     </div>

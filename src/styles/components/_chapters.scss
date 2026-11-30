@@ -87,58 +87,108 @@
   &.cover-design {
     padding: $spacing-xl;
     background:
-      radial-gradient(circle at 80% 18%, rgba(100, 255, 218, 0.14), transparent 45%),
-      radial-gradient(circle at 18% 82%, rgba(100, 255, 218, 0.1), transparent 42%),
-      linear-gradient(155deg, #0a192f 0%, #112240 58%, #0d1f3c 100%);
+      radial-gradient(circle at 50% 42%, rgba(100, 255, 218, 0.14), transparent 52%),
+      radial-gradient(circle at 82% 16%, rgba(56, 189, 248, 0.14), transparent 45%),
+      linear-gradient(155deg, #071324 0%, #0e223d 55%, #09172b 100%);
     color: #e6f1ff;
     position: relative;
+    overflow: hidden;
+  }
+
+  .cover-circuit {
+    position: absolute;
+    width: 190px;
+    height: 225px;
+    color: rgba(100, 255, 218, 0.22);
+    pointer-events: none;
+
+    &--tr {
+      top: 0;
+      right: 0;
+    }
+
+    &--bl {
+      bottom: 0;
+      left: 0;
+    }
+  }
+
+  .cover-inner-frame {
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(100, 255, 218, 0.18);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  .cover-body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .cover-badge {
     display: inline-block;
     padding: 5px 12px;
     border-radius: 999px;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 0.9px;
     text-transform: uppercase;
     color: #64ffda;
-    background: rgba(100, 255, 218, 0.12);
+    background: rgba(100, 255, 218, 0.1);
     border: 1px solid rgba(100, 255, 218, 0.35);
-    margin-bottom: $spacing-lg;
-  }
-
-  .cover-decoration {
-    width: 72px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #64ffda, transparent);
-    margin: $spacing-md 0;
+    margin-bottom: $spacing-md;
   }
 
   .cover-title {
-    font-family: $font-display;
-    font-size: clamp(1.7rem, 2.6vw, 2.35rem);
+    font-family: $font-body;
+    font-size: clamp(2rem, 3vw, 2.75rem);
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: 5px;
     color: #ffffff;
-    margin-bottom: $spacing-xs;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
   }
 
   .cover-subtitle {
-    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    font-size: clamp(1rem, 1.35vw, 1.25rem);
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: #64ffda;
-    margin-bottom: $spacing-md;
+    text-shadow: 0 0 18px rgba(100, 255, 218, 0.45);
+    margin-bottom: $spacing-lg;
+  }
+
+  .cover-emblem {
+    width: 82px;
+    height: 62px;
+    margin: 4px 0 $spacing-lg;
+    filter: drop-shadow(0 0 14px rgba(100, 255, 218, 0.35));
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .cover-author-name {
+    font-size: $font-size-lg;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    color: #e6f1ff;
+    margin-bottom: $spacing-xs;
   }
 
   .cover-stack {
-    max-width: 300px;
+    max-width: 310px;
     font-size: $font-size-sm;
-    line-height: 1.6;
-    color: #a8b2d1;
-    margin-bottom: $spacing-sm;
+    line-height: 1.55;
+    color: #94a3b8;
+    margin-bottom: $spacing-md;
   }
 
   .cover-actions {
@@ -146,7 +196,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    margin-top: $spacing-md;
+    margin-top: $spacing-xs;
   }
 
   .cover-cta-primary,
@@ -165,7 +215,7 @@
   }
 
   .cover-cta-secondary {
-    background: transparent;
+    background: rgba(10, 25, 47, 0.6);
     color: #e6f1ff;
     border: 1px solid rgba(230, 241, 255, 0.4);
 
@@ -177,10 +227,11 @@
 
   .cover-year {
     position: absolute;
-    bottom: $spacing-lg;
+    bottom: 22px;
+    z-index: 2;
     font-family: $font-display;
     font-size: $font-size-sm;
-    opacity: 0.6;
+    opacity: 0.65;
     letter-spacing: 3px;
     color: #8892b0;
   }
@@ -205,7 +256,7 @@
   justify-content: space-between;
   align-items: center;
   gap: $spacing-sm;
-  margin-bottom: $spacing-xs;
+  margin-bottom: $spacing-sm;
 }
 
 .skill-group-title {
@@ -217,17 +268,37 @@
 .skill-group-badge {
   font-size: 0.7rem;
   font-weight: 600;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 22%, transparent);
   color: var(--color-primary);
   white-space: nowrap;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 8px;
+}
+
+.skill-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #1e3a5f;
+  background: #ffffff;
+  border: 1px solid rgba(30, 58, 95, 0.18);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .skill-group-detail {
   font-size: $font-size-sm;
   color: #555;
-  margin-top: $spacing-xs;
+  margin-top: 4px;
   line-height: 1.45;
 }
 

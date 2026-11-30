@@ -48,9 +48,9 @@ const SkillGroupCard = ({ group }) => (
       <h4 className="skill-group-title">{group.category}</h4>
       <span className="skill-group-badge">{group.badge}</span>
     </div>
-    <div className="project-tags">
+    <div className="skill-tags">
       {group.items.map((item) => (
-        <span key={item} className="tag">
+        <span key={item} className="skill-tag">
           {item}
         </span>
       ))}

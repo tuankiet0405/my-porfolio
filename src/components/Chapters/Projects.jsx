@@ -1,13 +1,5 @@
 import React from "react";
 
-/**
- * Projects.component.jsx
- * Client‑ready portfolio projects section (e‑commerce & SaaS focused)
- * - Uses existing classNames (Sass‑friendly, no Tailwind dependency here)
- * - Reframes projects as mini case studies with business context
- * - Keeps `isBackSide` for book / flip layout
- */
-
 const featuredProjects = [
   {
     id: 1,
@@ -20,7 +12,6 @@ const featuredProjects = [
     impact:
       "Cut manual report preparation from hours to minutes and backed releases with 700+ Playwright E2E tests in GitLab CI.",
     stack: ["Vue 3", "TypeScript", "Node.js", "Express → Hono", "PostgreSQL", "Directus", "Playwright", "LiteLLM"],
-    link: null,
   },
   {
     id: 2,
@@ -32,8 +23,9 @@ const featuredProjects = [
       "Built with Next.js 16, React 19, strict TypeScript, Auth.js v5 (bcrypt + OAuth), zod validation on every server action, server-recomputed pricing, PostgreSQL anti-double-booking constraints, login rate limiting, CSP/HSTS headers, and 72 Jest unit tests.",
     impact:
       "Deployed live on Vercel with full type safety, automated unit tests, and Docker support.",
-    stack: ["Next.js 16", "React 19", "TypeScript", "Auth.js", "Supabase", "zod", "Tailwind", "Jest"],
-    link: "https://nextjs-app-xi-one.vercel.app/",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Auth.js", "Supabase", "zod", "Jest", "Docker"],
+    liveUrl: "https://nextjs-app-xi-one.vercel.app/",
+    repoUrl: "https://github.com/tuankiet0405/NextjsApp",
   },
 ];
 
@@ -49,20 +41,18 @@ const moreProjects = [
     impact:
       "Launched publicly in Vietnam; owned post-release bug fixes, feature analysis, and stakeholder iterations.",
     stack: ["Nuxt 4", "Vue 3", "TypeScript", "Directus", "PostgreSQL", "PrimeVue", "Tailwind", "Playwright"],
-    link: null,
   },
   {
     id: 4,
-    title: "Mood Tracking Web App",
-    role: "Frontend Developer (Personal Project)",
+    title: "Automated Testing & CI Quality Suite — FIDT",
+    role: "Fullstack / QA Automation (2025 – 2026)",
     problem:
-      "Users needed a simple way to track emotional patterns without a complex setup.",
+      "Calculation-heavy fintech releases and AI-assisted code changes required fast, reliable regression checks before shipping.",
     solution:
-      "Implemented a clean, mobile‑first UI based on a Figma design, focusing on clarity and daily usage.",
+      "Authored 700+ Playwright E2E tests alongside Vitest unit tests, integration tests, and k6 load tests; maintained GitLab CI test pipelines and environments.",
     impact:
-      "Lowered interaction friction and made daily mood logging intuitive and fast.",
-    stack: ["React.js", "Tailwind CSS", "Figma"],
-    link: "https://moodtrackingweb.netlify.app/",
+      "Caught regressions before production and traced/fixed 240+ issues at the root cause across frontend and backend.",
+    stack: ["Playwright", "TypeScript", "Vitest", "k6", "GitLab CI/CD", "TDD"],
   },
 ];
 
@@ -92,15 +82,29 @@ const ProjectCard = ({ project, index }) => (
       ))}
     </div>
 
-    {project.link && (
-      <a
-        href={project.link}
-        className="project-link"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        View live demo →
-      </a>
+    {(project.liveUrl || project.repoUrl) && (
+      <div className="project-links">
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            className="project-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Live Demo →
+          </a>
+        )}
+        {project.repoUrl && (
+          <a
+            href={project.repoUrl}
+            className="project-link project-link--secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Source Code →
+          </a>
+        )}
+      </div>
     )}
   </article>
 );
@@ -126,7 +130,12 @@ const Projects = ({ isBackSide = false }) => {
           <p className="view-more-text">
             Interested in code quality and implementation details?
           </p>
-          <a href="https://github.com/tuankiet0405" className="github-link" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://github.com/tuankiet0405"
+            className="github-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             View GitHub profile →
           </a>
         </div>

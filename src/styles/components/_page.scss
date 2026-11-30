@@ -167,56 +167,13 @@
 // Cover page specific styles
 .cover-page {
   .page-front {
-    background: linear-gradient(
-      135deg,
-      var(--color-primary) 0%,
-      var(--color-secondary) 100%
-    );
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
+    background: #0a192f;
     color: var(--color-text);
     text-align: center;
-    padding: $spacing-2xl;
+    padding: 0;
 
-    .cover-title {
-      font-family: $font-display;
-      font-size: $font-size-5xl;
-      font-weight: 700;
-      margin-bottom: $spacing-md;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-      color: $color-white;
-    }
-
-    .cover-subtitle {
-      font-family: $font-body;
-      font-size: $font-size-xl;
-      font-weight: 300;
-      opacity: 0.9;
-      margin-bottom: $spacing-xl;
-      color: var(--color-accent);
-    }
-
-    .cover-decoration {
-      width: 100px;
-      height: 3px;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        var(--color-accent),
-        transparent
-      );
-      margin: $spacing-lg 0;
-    }
-
-    .cover-author {
-      font-family: $font-body;
-      font-size: $font-size-lg;
-      font-weight: 400;
-      opacity: 0.8;
-      margin-top: $spacing-xl;
-      color: var(--color-text-secondary);
+    .page-content {
+      padding: 0;
     }
   }
 

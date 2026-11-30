@@ -173,6 +173,12 @@ const Contact = ({ isBackSide }) => {
       </div>
        
       <div className="social-links">
+        <a href="/CV_NguyenTuanKiet_Fullstack.pdf" className="social-link" aria-label="Download CV" target="_blank" rel="noopener noreferrer">
+          <span>CV</span>
+        </a>
+        <a href="mailto:kiet5454aa@gmail.com" className="social-link" aria-label="Email">
+          <span>@</span>
+        </a>
         <a href="https://github.com/tuankiet0405" className="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
           <span>GH</span>
         </a>

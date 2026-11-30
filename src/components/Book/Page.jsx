@@ -12,6 +12,7 @@ const Page = memo(forwardRef(
     zIndex,
     isCover,
     isActive,
+    isLeftVisible,
     isFlipping,
     mobileSide,
     onClick,
@@ -29,6 +30,8 @@ const Page = memo(forwardRef(
       .filter(Boolean)
       .join(" ");
 
+    const isVisible = isActive || isLeftVisible;
+
     return (
       <div
         ref={ref}
@@ -36,9 +39,9 @@ const Page = memo(forwardRef(
         style={{ zIndex }}
         onClick={onClick}
         onKeyDown={onKeyDown}
-        aria-hidden={!isActive}
+        aria-hidden={!isVisible}
       >
-        {/* Front side of the page */}
+        {/* Front side of the page (right side when open on desktop) */}
         <div className="page-front" aria-hidden={!isActive || mobileSide === "back"}>
           <div className="page-content">{children}</div>
 
@@ -49,7 +52,11 @@ const Page = memo(forwardRef(
           )}
         </div>
 
-        <div className="page-back" aria-hidden={!isActive || mobileSide !== "back"}>
+        {/* Back side of the page (left side when flipped on desktop, or back tab on mobile) */}
+        <div
+          className="page-back"
+          aria-hidden={!isLeftVisible && (!isActive || mobileSide !== "back")}
+        >
           <div className="page-content">{backContent}</div>
         </div>
       </div>

@@ -1,81 +1,61 @@
 import React from "react";
 
-/**
- * Skills.component.jsx
- * Client-focused skills section for e-commerce & SaaS freelance positioning
- * - Uses existing classNames (Sass-friendly, no Tailwind)
- * - Reframes skills around business impact, not percentages alone
- * - Keeps `isBackSide` for flip / book-style layout
- */
-
-const coreSkills = [
+const productionGroups = [
   {
-    name: "Vue 3 / Nuxt 4",
-    level: 92,
-    value: "Production fintech apps, dynamic CMS forms & financial dashboards",
+    category: "Frontend",
+    badge: "Production · FIDT",
+    items: ["Vue 3", "Nuxt 4", "TypeScript", "JavaScript", "PrimeVue", "Tailwind CSS", "HTML / CSS"],
+    detail: "Built advisor workspaces, dynamic CMS forms, financial charts, and consumer fintech pages.",
   },
   {
-    name: "TypeScript / JavaScript",
-    level: 92,
-    value: "Strict typing across frontend, backend APIs, and test suites",
+    category: "Backend & Data",
+    badge: "Production · FIDT",
+    items: ["Node.js", "Express", "Hono", "REST APIs", "RBAC", "PostgreSQL / SQL", "Directus CMS"],
+    detail: "Helped migrate legacy Express APIs to Hono (v2), handled data migration, and built Excel/PPTX exports.",
   },
   {
-    name: "Node.js (Express / Hono)",
-    level: 88,
-    value: "REST APIs, RBAC, backend migration & Excel/PPTX exports",
+    category: "Testing & CI/CD",
+    badge: "Production · FIDT",
+    items: ["Playwright (700+ E2E)", "Vitest", "Integration Testing", "TDD", "k6 Load Testing", "GitLab CI/CD"],
+    detail: "Integrated automated test pipelines in GitLab CI; traced and fixed 240+ bugs at the root cause.",
   },
   {
-    name: "PostgreSQL / Directus",
-    level: 85,
-    value: "Relational schemas, SQL queries, constraints & data migration",
-  },
-  {
-    name: "React / Next.js",
-    level: 78,
-    value: "Internal tools at FIDT & full-stack Next.js 16 + Auth.js project",
-  },
-  {
-    name: "Tailwind CSS / PrimeVue",
-    level: 88,
-    value: "Consistent, responsive UI systems built from Figma specs",
+    category: "AI / LLM",
+    badge: "Production · FIDT",
+    items: ["LiteLLM (Claude, OpenAI)", "Prompt Engineering", "Long-Text Processing", "AI-Assisted Dev"],
+    detail: "Shipped AI data extraction from Excel/voice and automated report generation (hours → minutes).",
   },
 ];
 
-const toolSkills = [
+const workingKnowledgeGroups = [
   {
-    name: "Playwright / Vitest / Jest / k6",
-    level: 92,
-    value: "700+ E2E tests, unit/integration tests, TDD & load testing",
+    category: "React & Next.js",
+    badge: "Internal Tools & Personal",
+    items: ["React + TypeScript", "Next.js 16", "React 19", "Auth.js v5", "zod", "Redux Toolkit", "Jest (72 tests)", "Docker"],
+    detail: "Built two React + TS internal tools at FIDT; shipped The Wild Oasis with strict TS, zod, and Jest.",
   },
   {
-    name: "GitLab CI/CD & Git",
-    level: 88,
-    value: "Automated test pipelines, CI environments & clean workflows",
-  },
-  {
-    name: "AI / LLM (LiteLLM)",
-    level: 85,
-    value: "Claude & OpenAI integration, prompt optimization & data extraction",
-  },
-  {
-    name: "Figma / draw.io / Agile",
-    level: 82,
-    value: "Process diagrams, feature specs & Scrum collaboration with POs",
+    category: "Tools & Delivery",
+    badge: "Daily Workflow",
+    items: ["Git", "Figma", "draw.io", "Agile / Scrum", "Feature Specs", "Process Diagrams"],
+    detail: "Collaborated directly with POs and stakeholders to discuss user stories and validate releases.",
   },
 ];
 
-const SkillItem = ({ skill, index }) => (
-  <div
-    className="skill-item animate-slide-up"
-    style={{ animationDelay: `${index * 0.08}s` }}
-  >
-    <div className="skill-header">
-      <span className="skill-name">{skill.name}</span>
+const SkillGroupCard = ({ group }) => (
+  <div className="skill-group">
+    <div className="skill-group-header">
+      <h4 className="skill-group-title">{group.category}</h4>
+      <span className="skill-group-badge">{group.badge}</span>
     </div>
-    <div className="skill-bar">
-      <div className="skill-progress" data-level={skill.level} />
+    <div className="project-tags">
+      {group.items.map((item) => (
+        <span key={item} className="tag">
+          {item}
+        </span>
+      ))}
     </div>
-    <p className="skill-value">{skill.value}</p>
+    <p className="skill-group-detail">{group.detail}</p>
   </div>
 );
 
@@ -85,37 +65,32 @@ const Skills = ({ isBackSide = false }) => {
       <div className="chapter-content">
         <div className="page-header">
           <span className="chapter-number">Chapter 2 – Continued</span>
-          <h2 className="chapter-title">Tools, Process & Collaboration</h2>
+          <h2 className="chapter-title">React, Tools &amp; Practices</h2>
         </div>
 
         <div className="section">
-          <h3 className="section-title">Development & Delivery Tools</h3>
-          <div className="skills-grid">
-            {toolSkills.map((skill, index) => (
-              <SkillItem key={skill.name} skill={skill} index={index} />
+          <div className="skill-groups">
+            {workingKnowledgeGroups.map((group) => (
+              <SkillGroupCard key={group.category} group={group} />
             ))}
           </div>
         </div>
 
         <div className="section">
-          <h3 className="section-title">
-            Engineering &amp; Team Practices
-          </h3>
+          <h3 className="section-title">Engineering &amp; Team Practices</h3>
           <div className="soft-skills-list">
-            <span className="soft-skill">
-              Root-cause debugging
-            </span>
+            <span className="soft-skill">Root-cause debugging</span>
+            <span className="soft-skill">Automated CI quality gates</span>
             <span className="soft-skill">Agile / Scrum delivery</span>
-            <span className="soft-skill">Automated testing mindset</span>
             <span className="soft-skill">AI-assisted development</span>
-            <span className="soft-skill">Stakeholder &amp; PO collaboration</span>
+            <span className="soft-skill">PO &amp; stakeholder collaboration</span>
           </div>
         </div>
 
         <div className="section">
           <p className="section-note">
             Combining fullstack development with strong test automation keeps
-            releases predictable and reduces production regressions.
+            releases predictable and minimizes production regressions.
           </p>
         </div>
       </div>
@@ -126,25 +101,16 @@ const Skills = ({ isBackSide = false }) => {
     <div className="chapter-content">
       <div className="page-header">
         <span className="chapter-number">Chapter 2</span>
-        <h2 className="chapter-title">Skills & Expertise</h2>
+        <h2 className="chapter-title">Technical Skills</h2>
       </div>
 
       <div className="section">
-        <h3 className="section-title">Fullstack Engineering</h3>
-        <div className="skills-grid">
-          {coreSkills.map((skill, index) => (
-            <SkillItem key={skill.name} skill={skill} index={index} />
+        <h3 className="section-title">Production Stack</h3>
+        <div className="skill-groups">
+          {productionGroups.map((group) => (
+            <SkillGroupCard key={group.category} group={group} />
           ))}
         </div>
-      </div>
-
-      <div className="section">
-        <h3 className="section-title">What this means for your team</h3>
-        <p>
-          I build end-to-end web features across frontend, backend APIs, and
-          databases — backed by automated tests in CI so teams can ship faster
-          with confidence.
-        </p>
       </div>
     </div>
   );

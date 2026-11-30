@@ -4,6 +4,76 @@
 // CHAPTER-SPECIFIC STYLES
 // ===========================================
 
+// Quick top bar (always accessible for recruiters)
+.quick-topbar {
+  position: fixed;
+  top: 16px;
+  left: 20px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  @media (max-width: $breakpoint-mobile) {
+    top: 10px;
+    left: 10px;
+    gap: 6px;
+  }
+}
+
+.topbar-link {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--color-text);
+  background: rgba(17, 34, 64, 0.78);
+  border: 1px solid rgba(100, 255, 218, 0.25);
+  backdrop-filter: blur(8px);
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    transform: translateY(-1px);
+  }
+
+  &--primary {
+    background: var(--color-accent);
+    color: #0a192f;
+    border-color: var(--color-accent);
+
+    &:hover {
+      background: var(--color-accent-hover);
+      color: #0a192f;
+    }
+  }
+}
+
+[data-theme="light"] .topbar-link {
+  color: #1f2933;
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 52, 96, 0.2);
+
+  &:hover {
+    border-color: #0f3460;
+    color: #0f3460;
+  }
+
+  &--primary {
+    background: #1e3a5f;
+    color: #ffffff;
+    border-color: #1e3a5f;
+
+    &:hover {
+      background: #142842;
+      color: #ffffff;
+    }
+  }
+}
+
 // Cover chapter
 .cover-content {
   display: flex;
@@ -14,15 +84,163 @@
   text-align: center;
   color: var(--color-text);
 
+  &.cover-design {
+    padding: $spacing-xl;
+    background:
+      radial-gradient(circle at 80% 18%, rgba(100, 255, 218, 0.14), transparent 45%),
+      radial-gradient(circle at 18% 82%, rgba(100, 255, 218, 0.1), transparent 42%),
+      linear-gradient(155deg, #0a192f 0%, #112240 58%, #0d1f3c 100%);
+    color: #e6f1ff;
+    position: relative;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #64ffda;
+    background: rgba(100, 255, 218, 0.12);
+    border: 1px solid rgba(100, 255, 218, 0.35);
+    margin-bottom: $spacing-lg;
+  }
+
+  .cover-decoration {
+    width: 72px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #64ffda, transparent);
+    margin: $spacing-md 0;
+  }
+
+  .cover-title {
+    font-family: $font-display;
+    font-size: clamp(1.7rem, 2.6vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    margin-bottom: $spacing-xs;
+  }
+
+  .cover-subtitle {
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #64ffda;
+    margin-bottom: $spacing-md;
+  }
+
+  .cover-stack {
+    max-width: 300px;
+    font-size: $font-size-sm;
+    line-height: 1.6;
+    color: #a8b2d1;
+    margin-bottom: $spacing-sm;
+  }
+
+  .cover-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: $spacing-md;
+  }
+
+  .cover-cta-primary,
+  .cover-cta-secondary {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    transition: all $transition-fast;
+  }
+
+  .cover-cta-primary {
+    background: #64ffda;
+    color: #0a192f;
+  }
+
+  .cover-cta-secondary {
+    background: transparent;
+    color: #e6f1ff;
+    border: 1px solid rgba(230, 241, 255, 0.4);
+
+    &:hover {
+      border-color: #64ffda;
+      color: #64ffda;
+    }
+  }
+
   .cover-year {
     position: absolute;
-    bottom: $spacing-xl;
+    bottom: $spacing-lg;
     font-family: $font-display;
     font-size: $font-size-sm;
-    opacity: 0.5;
+    opacity: 0.6;
     letter-spacing: 3px;
-    color: var(--color-text-secondary);
+    color: #8892b0;
   }
+}
+
+// Skill group cards (replaces percentage bars)
+.skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.skill-group {
+  padding: $spacing-md;
+  border-radius: 8px;
+  background: rgba(15, 52, 96, 0.04);
+  border: 1px solid rgba(15, 52, 96, 0.1);
+}
+
+.skill-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xs;
+}
+
+.skill-group-title {
+  font-size: $font-size-base;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.skill-group-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.skill-group-detail {
+  font-size: $font-size-sm;
+  color: #555;
+  margin-top: $spacing-xs;
+  line-height: 1.45;
+}
+
+// Dual project links (Live Demo + Source Code)
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+  margin-top: $spacing-sm;
+}
+
+.project-link--secondary {
+  opacity: 0.85;
 }
 
 // Inside cover (back of front cover)

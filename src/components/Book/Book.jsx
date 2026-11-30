@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import usePageFlip from "../../hooks/usePageFlip";
 import { gsap, useGSAP } from "../../lib/gsap";
 import Page from "./Page";
@@ -12,6 +12,23 @@ import Projects from "../Chapters/Projects";
 import Experience from "../Chapters/Experience";
 import Contact from "../Chapters/Contact";
 
+const CHAPTERS = [
+  { id: "cover", title: "Cover", component: Cover, bookmarkClass: "bookmark-cover" },
+  { id: "about", title: "About Me", component: AboutMe, bookmarkClass: "bookmark-about" },
+  { id: "skills", title: "Skills", component: Skills, bookmarkClass: "bookmark-skills" },
+  { id: "projects", title: "Projects", component: Projects, bookmarkClass: "bookmark-projects" },
+  { id: "experience", title: "Experience", component: Experience, bookmarkClass: "bookmark-experience" },
+  { id: "contact", title: "Contact", component: Contact, bookmarkClass: "bookmark-contact" },
+];
+
+function getInitialPageFromHash() {
+  if (typeof window === "undefined") return 0;
+  const hash = window.location.hash.replace(/^#/, "").toLowerCase();
+  if (!hash) return 0;
+  const idx = CHAPTERS.findIndex((c) => c.id === hash);
+  return idx >= 0 ? idx : 0;
+}
+
 /**
  * Book component - Main container for the portfolio book
  * Manages page navigation and renders all chapters
@@ -19,49 +36,8 @@ import Contact from "../Chapters/Contact";
 const Book = () => {
   const bookRef = useRef(null);
   const pageRefs = useRef([]);
-
-  // Define chapters with their content and metadata
-  const chapters = useMemo(
-    () => [
-      {
-        id: "cover",
-        title: "Cover",
-        component: Cover,
-        bookmarkClass: "bookmark-cover",
-      },
-      {
-        id: "about",
-        title: "About Me",
-        component: AboutMe,
-        bookmarkClass: "bookmark-about",
-      },
-      {
-        id: "skills",
-        title: "Skills",
-        component: Skills,
-        bookmarkClass: "bookmark-skills",
-      },
-      {
-        id: "projects",
-        title: "Projects",
-        component: Projects,
-        bookmarkClass: "bookmark-projects",
-      },
-      {
-        id: "experience",
-        title: "Experience",
-        component: Experience,
-        bookmarkClass: "bookmark-experience",
-      },
-      {
-        id: "contact",
-        title: "Contact",
-        component: Contact,
-        bookmarkClass: "bookmark-contact",
-      },
-    ],
-    [],
-  );
+  const chapters = useMemo(() => CHAPTERS, []);
+  const initialPage = useMemo(() => getInitialPageFromHash(), []);
 
   const {
     currentPage,
@@ -80,12 +56,42 @@ const Book = () => {
     canGoPrev,
     isPageFlipped,
     getPageZIndex,
-  } = usePageFlip(chapters.length);
+  } = usePageFlip(chapters.length, initialPage);
 
   // Open the book shell as soon as navigation starts so the cover flip and frame expand together.
   const visualPage = pendingPage ?? currentPage;
   const isBookOpen = visualPage > 0;
   const isCoverView = !isBookOpen;
+
+  // Sync URL hash with current chapter
+  useEffect(() => {
+    const chapter = chapters[currentPage];
+    if (!chapter) return;
+    const nextHash = chapter.id === "cover" ? "" : `#${chapter.id}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, "", nextHash || window.location.pathname);
+    }
+  }, [currentPage, chapters]);
+
+  // Keyboard navigation (ArrowLeft / ArrowRight)
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      const tag = event.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || event.target?.isContentEditable) {
+        return;
+      }
+      if (event.key === "ArrowRight" && canGoNext) {
+        event.preventDefault();
+        nextPage();
+      } else if (event.key === "ArrowLeft" && canGoPrev) {
+        event.preventDefault();
+        prevPage();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [canGoNext, canGoPrev, nextPage, prevPage]);
 
   useGSAP(
     () => {
@@ -137,7 +143,7 @@ const Book = () => {
 
       gsap
         .timeline({
-          defaults: { duration: 0.82, ease: "power3.inOut" },
+          defaults: { duration: 0.72, ease: "power3.inOut" },
           onComplete: completeFlip,
         })
         .set(page, {
@@ -164,66 +170,52 @@ const Book = () => {
   useGSAP(
     () => {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const activePage = pageRefs.current[currentPage];
-      if (!activePage || reduceMotion) return;
-
-      const targets = activePage.querySelectorAll(
-        ".page-header, .section, .project-card, .skill-item, .timeline-item",
-      );
-
       const isMobile = window.matchMedia("(max-width: 480px)").matches;
+      const activePage = pageRefs.current[currentPage];
+      const leftPage = !isMobile && currentPage > 0 ? pageRefs.current[currentPage - 1] : null;
+      const visiblePages = [leftPage, activePage].filter(Boolean);
+
+      if (!visiblePages.length || reduceMotion) return;
+
+      const selector = ".page-header, .section, .project-card, .skill-group, .timeline-item";
 
       if (isMobile) {
-        if (targets.length) {
-          gsap.set(targets, { y: 0, autoAlpha: 1 });
-        }
-
-        activePage.querySelectorAll(".skill-progress").forEach((bar) => {
-          const level = Number(bar.dataset.level || 0) / 100;
-          gsap.set(bar, { scaleX: level, transformOrigin: "left center" });
+        visiblePages.forEach((p) => {
+          const targets = p.querySelectorAll(selector);
+          if (targets.length) {
+            gsap.set(targets, { y: 0, autoAlpha: 1 });
+          }
         });
         return;
       }
 
-      if (targets.length) {
-        gsap.fromTo(
-          targets,
-          { y: 14, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.42,
-            ease: "power2.out",
-            stagger: 0.05,
-            overwrite: "auto",
-          },
-        );
-      }
-
-      activePage.querySelectorAll(".skill-progress").forEach((bar) => {
-        const level = Number(bar.dataset.level || 0) / 100;
-        gsap.fromTo(
-          bar,
-          { scaleX: 0 },
-          {
-            scaleX: level,
-            duration: 0.7,
-            ease: "power2.out",
-            transformOrigin: "left center",
-            overwrite: "auto",
-          },
-        );
+      visiblePages.forEach((p) => {
+        const targets = p.querySelectorAll(selector);
+        if (targets.length) {
+          gsap.fromTo(
+            targets,
+            { y: 12, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.36,
+              ease: "power2.out",
+              stagger: 0.04,
+              overwrite: "auto",
+            },
+          );
+        }
       });
     },
     { scope: bookRef, dependencies: [currentPage, mobileSide] },
   );
 
-  // Handle page click to flip
+  // Handle page click to flip (ignore interactive elements & text selection)
   const handlePageClick = (event, pageIndex) => {
     if (isAnimating) return;
     if (event.target.closest("a, button, input, textarea, select, label")) return;
+    if (window.getSelection && window.getSelection().toString().trim()) return;
 
-    // Click on current page goes to next
     if (pageIndex === currentPage && canGoNext) {
       nextPage();
     }
@@ -231,7 +223,6 @@ const Book = () => {
 
   const handlePageKeyDown = (event, pageIndex) => {
     if (event.key !== "Enter" && event.key !== " ") return;
-
     event.preventDefault();
     handlePageClick(event, pageIndex);
   };
@@ -274,6 +265,7 @@ const Book = () => {
                   zIndex={zIndex}
                   isCover={index === 0}
                   isActive={index === currentPage}
+                  isLeftVisible={currentPage > 0 && index === currentPage - 1}
                   isFlipping={index === flippingPage}
                   mobileSide={index === currentPage ? mobileSide : "front"}
                   onClick={(event) => handlePageClick(event, index)}
@@ -327,9 +319,11 @@ const Book = () => {
         </div>
       )}
 
-      {/* Page counter */}
+      {/* Page counter with chapter name */}
       <div className="page-counter">
-        {isCoverView ? "Cover" : `${visualPage} / ${chapters.length - 1}`}
+        {isCoverView
+          ? "Cover · Use ← → keys or click to open"
+          : `${activeChapter?.title ?? ""} · ${visualPage} / ${chapters.length - 1}`}
       </div>
     </div>
   );

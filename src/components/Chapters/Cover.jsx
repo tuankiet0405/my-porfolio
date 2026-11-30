@@ -1,24 +1,23 @@
 /**
  * Cover - The front cover of the portfolio book
- * First impression with name, title, and branding
+ * Clean HTML/CSS cover aligned with Fullstack Developer profile
  */
 const Cover = ({ isBackSide }) => {
-  // Back side of cover - inside front cover / title page
   if (isBackSide) {
     return (
       <div className="chapter-content inside-cover">
         <div className="inside-cover-content">
-          <p className="edition-text">First Edition</p>
+          <p className="edition-text">Fullstack · QA Automation · Fintech</p>
           <div className="inside-decoration">❧</div>
           <p className="copyright-text">
-            © 2026 Tuấn Kiệt
+            © 2026 Nguyen Tuan Kiet
             <br />
-            All rights reserved.
+            Ho Chi Minh City · Available immediately
           </p>
           <div className="inside-quote">
             <p>
-              "Code is poetry written for machines to execute and humans to
-              understand."
+              &ldquo;Ship reliable features, verify them with automated tests,
+              and fix issues at the root cause.&rdquo;
             </p>
           </div>
         </div>
@@ -27,21 +26,33 @@ const Cover = ({ isBackSide }) => {
   }
 
   return (
-    <div className="cover-content">
-      <img src="porfolio.jpg" alt="Cover" className="cover-image" />
-      {/* <div className="cover-decoration" />
+    <div className="cover-content cover-design">
+      <span className="cover-badge">Available immediately · HCMC / Remote</span>
 
-      <h1 className="cover-title animate-fade-in">Portfolio</h1>
+      <div className="cover-decoration" />
 
-      <p className="cover-subtitle animate-fade-in delay-2">
-        Frontend Developer
+      <h1 className="cover-title">Nguyen Tuan Kiet</h1>
+      <p className="cover-subtitle">Fullstack Developer</p>
+
+      <p className="cover-stack">
+        Vue 3 / Nuxt · TypeScript · Node.js · PostgreSQL · Playwright
       </p>
 
-      <div className="cover-decoration animate-fade-in delay-3" />
+      <div className="cover-decoration" />
 
-      <p className="cover-author animate-fade-in delay-4">By Tuấn Kiệt</p>
+      <div className="cover-actions">
+        <span className="cover-cta-primary">Open Portfolio →</span>
+        <a
+          href="/CV_NguyenTuanKiet_Fullstack.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="cover-cta-secondary"
+        >
+          Download CV (PDF)
+        </a>
+      </div>
 
-      <div className="cover-year animate-fade-in delay-5">2026</div> */}
+      <div className="cover-year">2026</div>
     </div>
   );
 };
